@@ -26,11 +26,13 @@ const port = 5000
 // Cadastrar um novo cliente.
 api.post('/clientes', async (req, res) => {
     try {
+        //DADOS VIRAO DO APP BRUNO
         const { nome, email, telefone } = req.body
-        const novoCliente = await Cliente.create({ nome, email, telefone })
+        //SALVANDO NA TABELA DO BANCO
+        await Cliente.create({ nome, email, telefone })
+        //RESPOSTA DA API 
         res.status(201).json({
             mensagem: 'Cliente cadastrado com sucesso!',
-            cliente: novoCliente
         })
     } catch (erro) {
         res.status(400).json({ mensagem: 'Erro ao cadastrar o novo cliente.' })
